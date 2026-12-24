@@ -219,3 +219,15 @@ def display_folders_navbar(tool):
         if folder is not None:
             display_in_nav(folder)
     logger.info("Display folders in navigation bar [DONE]")
+
+
+def import_controlpanel(tool):
+    """Import the referral configlet again
+
+    CMFCore rewrites the icon expression of a configlet that has no expression
+    type when it lists the control panels. That is a write while the page
+    renders, which the CSRF protection refuses on every visit.
+    """
+    logger.info("Import the referral configlet ...")
+    tool.runImportStepFromProfile(profile, "controlpanel")
+    logger.info("Import the referral configlet [DONE]")
